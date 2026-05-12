@@ -1,0 +1,15 @@
+import Koa from "koa";
+import bodyParser from "koa-bodyparser";
+import { errorHandler } from "./middleware/error-handler.js";
+import { router } from "./routes/index.js";
+
+export function createApp() {
+  const app = new Koa();
+
+  app.use(errorHandler);
+  app.use(bodyParser());
+  app.use(router.routes());
+  app.use(router.allowedMethods());
+
+  return app;
+}
