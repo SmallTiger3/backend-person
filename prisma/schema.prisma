@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+/// 用户账户表
+model User {
+  id           BigInt    @id @default(autoincrement())
+  username     String    @unique(map: "uk_users_username") @db.VarChar(50)
+  email        String?   @unique(map: "uk_users_email") @db.VarChar(255)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  avatarUrl    String?   @map("avatar_url") @db.VarChar(500)
+  /// 账户状态:0=禁用,1=启用(DB 端 CHECK 约束限定为 0/1)
+  status       Int       @default(1) @db.SmallInt
+  lastLoginAt  DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sessions UserSession[]
+
+  @@map("users")
+}
+
+/// 用户会话表(登录令牌)
+model UserSession {
+  id         BigInt    @id @default(autoincrement())
+  userId     BigInt    @map("user_id")
+  /// 令牌哈希值
+  tokenHash  String    @unique(map: "uk_user_sessions_token_hash") @map("token_hash") @db.VarChar(255)
+  /// 登录来源 IP
+  ipAddress  String?   @map("ip_address") @db.Inet
+  userAgent  String?   @map("user_agent") @db.VarChar(500)
+  expiresAt  DateTime  @map("expires_at") @db.Timestamptz(6)
+  revokedAt  DateTime? @map("revoked_at") @db.Timestamptz(6)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: NoAction, map: "fk_user_sessions_user_id")
+
+  @@map("user_sessions")
+}
