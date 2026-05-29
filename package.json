@@ -7,20 +7,29 @@
     "dev": "tsx watch src/index.ts",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "start": "node dist/index.js"
+    "start": "node dist/index.js",
+    "postinstall": "prisma generate",
+    "prisma:generate": "prisma generate",
+    "prisma:pull": "prisma db pull",
+    "prisma:studio": "prisma studio"
   },
   "dependencies": {
     "@koa/router": "^15.5.0",
+    "@prisma/adapter-pg": "^7.8.0",
+    "@prisma/client": "^7.8.0",
     "dotenv": "^16.4.7",
     "koa": "^3.2.0",
     "koa-bodyparser": "^4.4.1",
-    "livekit-server-sdk": "^2.15.2"
+    "livekit-server-sdk": "^2.15.2",
+    "pg": "^8.21.0"
   },
   "devDependencies": {
     "@types/koa": "^3.0.2",
     "@types/koa-bodyparser": "^4.3.12",
     "@types/koa__router": "^12.0.5",
     "@types/node": "^22.10.2",
+    "@types/pg": "^8.20.0",
+    "prisma": "^7.8.0",
     "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^6.0.6"

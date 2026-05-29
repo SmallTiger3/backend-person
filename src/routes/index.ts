@@ -1,5 +1,6 @@
 import Router from "@koa/router";
 import { livekitRouter } from "./livekit.js";
+import { authRouter } from "./auth.js";
 
 export const router = new Router();
 
@@ -17,5 +18,7 @@ router.get("/", (ctx) => {
   };
 });
 
+router.use(authRouter.routes());
+router.use(authRouter.allowedMethods());
 router.use(livekitRouter.routes());
 router.use(livekitRouter.allowedMethods());
